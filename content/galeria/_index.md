@@ -1,5 +1,5 @@
 ---
-title: "Rólunk"
+title: "Galéria"
 ---
 
-A TISZA Sziget közösségi kezdeményezés galéria oldala.
+A TISZA Sziget közösségi kezdeményezés képei és eseményfotói.
