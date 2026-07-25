@@ -169,3 +169,34 @@
     }
   }
 }
+
+.home-events {
+
+  .event-list {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .event-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: var(--color-background);
+    box-shadow: var(--shadow-default);
+
+    transition: transform .3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    h3 {
+      margin-top: 0;
+    }
+
+    .event-date {
+      color: var(--red-3);
+      font-size: .9rem;
+      margin-bottom: 1rem;
+    }
+  }
+}

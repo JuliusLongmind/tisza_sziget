@@ -51,30 +51,39 @@
 <section class="home-events">
   <h2>Események</h2>
 
-  {{ range first 3 (where site.RegularPages "Section" "esemenyek") }}
+  <div class="event-list">
 
-    {{ if .Params.featured }}
+    {{ range first 3 (where site.RegularPages "Section" "esemenyek") }}
 
-    <article>
-      <h3>
+      {{ if .Params.featured }}
+
+      <article class="event-card">
+
+        <h3>
+          <a href="{{ .RelPermalink }}">
+            {{ .Title }}
+          </a>
+        </h3>
+
+        <div class="event-date">
+          {{ .Date.Format "2006. január 2." }}
+        </div>
+
+        <p>
+          {{ .Summary }}
+        </p>
+
         <a href="{{ .RelPermalink }}">
-          {{ .Title }}
+          Részletek →
         </a>
-      </h3>
 
-      <p>
-        {{ .Summary }}
-      </p>
+      </article>
 
-      <small>
-        {{ .Date.Format "2006. január 2." }}
-      </small>
-
-    </article>
+      {{ end }}
 
     {{ end }}
 
-  {{ end }}
+  </div>
 
   <a href="/esemenyek/">Összes esemény →</a>
 
