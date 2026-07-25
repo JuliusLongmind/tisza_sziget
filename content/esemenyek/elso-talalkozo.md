@@ -3,6 +3,7 @@ title: "Első TISZA Sziget találkozó"
 date: 2026-07-01T18:00:00+02:00
 draft: false
 featured: true
+galeria: "/galeria/elso-talalkozo/"
 ---
 
 Várunk minden érdeklődőt az első közösségi találkozóra.
