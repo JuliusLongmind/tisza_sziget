@@ -804,3 +804,12 @@ internal_theme:
     --highlight-deletion-bg: "#490202"
     --highlight-addition: "#7ee787"
     --highlight-addition-bg: "#04260f"
+
+home:
+  hero:
+    title: "TISZA Sziget"
+    subtitle: "Helyi közösség, közös gondolkodás, közös jövő"
+    button:
+      enable: true
+      text: "Kapcsolat"
+      url: "/kapcsolat/"

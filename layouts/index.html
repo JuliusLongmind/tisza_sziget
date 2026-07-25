@@ -1,11 +1,21 @@
 {{- define "main" -}}
 
-<section class="home-intro">
-  <h1>{{ .Site.Title }}</h1>
+<section class="home-hero">
+
+  <h1>
+    {{ .Site.Params.home.hero.title }}
+  </h1>
 
   <p>
-    Üdvözöljük a TISZA Sziget közösségi oldalán.
+    {{ .Site.Params.home.hero.subtitle }}
   </p>
+
+  {{ if .Site.Params.home.hero.button.enable }}
+    <a href="{{ .Site.Params.home.hero.button.url }}">
+      {{ .Site.Params.home.hero.button.text }}
+    </a>
+  {{ end }}
+
 </section>
 
 <section class="home-news">
