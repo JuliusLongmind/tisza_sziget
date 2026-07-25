@@ -1,5 +1,5 @@
-baseURL = 'https://example.org/'
-locale = 'hu-HU'
-title = 'Baráti-kör TISZA Sziget'
+baseURL = "http://localhost:1313/"
+languageCode = "hu-HU"
+title = "TISZA Sziget"
 
 theme = "reimu"
