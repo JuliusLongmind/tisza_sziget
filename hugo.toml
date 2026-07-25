@@ -1,0 +1,5 @@
+baseURL = 'https://example.org/'
+locale = 'hu-HU'
+title = 'Baráti-kör TISZA Sziget'
+
+theme = "reimu"
