@@ -51,11 +51,33 @@
 <section class="home-events">
   <h2>Események</h2>
 
-  <p>
-    Hamarosan...
-  </p>
+  {{ range first 3 (where site.RegularPages "Section" "esemenyek") }}
+
+    {{ if .Params.featured }}
+
+    <article>
+      <h3>
+        <a href="{{ .RelPermalink }}">
+          {{ .Title }}
+        </a>
+      </h3>
+
+      <p>
+        {{ .Summary }}
+      </p>
+
+      <small>
+        {{ .Date.Format "2006. január 2." }}
+      </small>
+
+    </article>
+
+    {{ end }}
+
+  {{ end }}
+
+  <a href="/esemenyek/">Összes esemény →</a>
 
 </section>
-
 
 {{- end -}}

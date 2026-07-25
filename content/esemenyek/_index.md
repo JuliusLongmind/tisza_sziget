@@ -1,5 +1,5 @@
 ---
-title: "Rólunk"
+title: "Események"
 ---
 
-A TISZA Sziget közösségi kezdeményezés események oldala.
+A TISZA Sziget közösségi kezdeményezés eseményei.
