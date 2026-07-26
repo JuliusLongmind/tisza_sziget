@@ -400,10 +400,15 @@ $tisza-light: #f4faf7;
   }
 
   .news-card {
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid $tisza-green;
+
     background: white;
     border-radius: 1.25rem;
     padding: 2rem;
     min-width: 0;
+
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
     transition:
