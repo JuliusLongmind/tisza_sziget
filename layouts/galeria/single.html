@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="gallery-single">
+  <div class="gallery-inner">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}
+    <p class="gallery-description">{{ . }}</p>
+    {{ end }}
+    <div class="gallery-content">{{ .Content }}</div>
+  </div>
+</section>
+{{ end }}

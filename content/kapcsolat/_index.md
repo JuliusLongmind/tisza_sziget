@@ -1,16 +1,22 @@
 ---
 title: "Kapcsolat"
+description: "Lépj kapcsolatba a TISZA Sziget közösségével."
 ---
 
-A TISZA Sziget közösségi kezdeményezés célja, hogy helyi közösségeket kapcsoljon össze.
+## Lépj kapcsolatba velünk
+
+Örömmel várjuk azok jelentkezését, akik szeretnének részt venni közösségi programjainkon, eseményeinken és a Tisza környezetének védelmében.
 
 ## Elérhetőség
 
-Ha szeretnél csatlakozni, kérdésed van, vagy kapcsolatba lépnél velünk, itt találhatsz meg minket.
+**Email**
 
-## Közösségi csatornák
+info@tiszasziget.hu
 
-- Facebook: hamarosan
-- E-mail: hamarosan
+## Közösségi kapcsolatok
 
-Várjuk az érdeklődőket és az együttműködési lehetőségeket.
+Kövess minket a közösségi oldalainkon, és értesülj a legújabb hírekről és eseményekről.
+
+## Csatlakozz hozzánk
+
+Ha szeretnél részese lenni a közösségnek, vedd fel velünk a kapcsolatot.

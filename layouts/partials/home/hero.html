@@ -1,45 +1,28 @@
 <section class="home-hero">
-
+  <div class="hero-overlay"></div>
   <div class="hero-content">
-
-    <h1>
-      {{ .Site.Params.home.hero.title }}
-    </h1>
-
-    <p>
-      {{ .Site.Params.home.hero.subtitle }}
-    </p>
-
-
+    <h1>{{ .Site.Params.home.hero.title }}</h1>
+    <p>{{ .Site.Params.home.hero.subtitle }}</p>
     <div class="hero-buttons">
-
       {{ if .Site.Params.home.hero.button.enable }}
-
-      <a class="btn btn-primary"
-         href="{{ .Site.Params.home.hero.button.url }}">
+      <a class="btn btn-primary" href="{{ .Site.Params.home.hero.button.url }}">
         {{ .Site.Params.home.hero.button.text }}
       </a>
-
       {{ end }}
-
-
-      <a class="btn btn-outline-primary"
-         href="/kapcsolat/">
-        Kapcsolat
-      </a>
-
+      <a class="btn btn-outline-light" href="/rolunk/"> Rólunk </a>
     </div>
-
   </div>
-
-
-  <div class="hero-image">
-
-    <img
-      src="/images/logo.png"
-      alt="Tisza Sziget">
-
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path
+        d="
+      M0,64
+      C240,120 480,0 720,40
+      C960,80 1200,120 1440,48
+      L1440,120
+      L0,120
+      Z"
+      ></path>
+    </svg>
   </div>
-
-
 </section>

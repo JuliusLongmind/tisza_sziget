@@ -1,0 +1,11 @@
+<section class="home-gallery">
+  <h2>Galéria</h2>
+  <div class="gallery-preview">
+    {{ $gallery := site.GetPage "galeria" }} {{ range first 3 $gallery.Resources }}
+    <div class="gallery-item">
+      <img src="{{ .RelPermalink }}" alt="{{ .Title }}" />
+    </div>
+    {{ end }}
+  </div>
+  <a href="/galeria/"> Összes kép → </a>
+</section>

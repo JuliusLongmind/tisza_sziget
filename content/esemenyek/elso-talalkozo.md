@@ -10,5 +10,4 @@ Várunk minden érdeklődőt az első közösségi találkozóra.
 
 **Helyszín:** Budapest
 
-**Időpont:** 2026. augusztus 1. 18:00
----
+## **Időpont:** 2026. augusztus 1. 18:00

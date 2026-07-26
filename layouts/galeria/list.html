@@ -1,35 +1,17 @@
 {{ define "main" }}
-
 <section class="gallery-index">
-
-<h1>{{ .Title }}</h1>
-
-{{ range .Pages }}
-
-<article class="gallery-card">
-
-{{ with .Params.cover }}
-<img src="{{ . | relURL }}" alt="{{ $.Title }}">
-{{ end }}
-
-<h2>
-<a href="{{ .RelPermalink }}">
-{{ .Title }}
-</a>
-</h2>
-
-<p>
-{{ .Summary }}
-</p>
-
-<a href="{{ .RelPermalink }}">
-Képek megtekintése →
-</a>
-
-</article>
-
-{{ end }}
-
+  <h1>{{ .Title }}</h1>
+  {{ range .Pages }}
+  <article class="gallery-card">
+    {{ with .Params.cover }}
+    <img src="{{ . | relURL }}" alt="{{ $.Title }}" />
+    {{ end }}
+    <h2>
+      <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
+    </h2>
+    <p>{{ .Summary }}</p>
+    <a href="{{ .RelPermalink }}"> Képek megtekintése → </a>
+  </article>
+  {{ end }}
 </section>
-
 {{ end }}
