@@ -60,11 +60,7 @@ $tisza-light: #f4faf7;
     margin: 12px 0;
     opacity: 0.3;
     height: 4px;
-    background-image: linear-gradient(
-      to right,
-      var(--red-0) 50%,
-      transparent 0%
-    );
+    background-image: linear-gradient(to right, var(--red-0) 50%, transparent 0%);
     background-size: 50px 4px;
     background-repeat: repeat-x;
     border: none;
@@ -158,15 +154,15 @@ $tisza-light: #f4faf7;
 
   p {
     font-size: 1.25rem;
-    opacity: .85;
+    opacity: 0.85;
   }
 
   .hero-button {
     display: inline-block;
     margin-top: 2rem;
-    padding: .8rem 2rem;
+    padding: 0.8rem 2rem;
     border-radius: 999px;
-    transition: transform .3s ease;
+    transition: transform 0.3s ease;
 
     &:hover {
       transform: translateY(-3px);
@@ -175,33 +171,68 @@ $tisza-light: #f4faf7;
 }
 
 .home-events {
+  padding: 5rem 0;
+
+  h2 {
+    text-align: center;
+
+    color: $tisza-green;
+
+    margin-bottom: 3rem;
+  }
 
   .event-list {
     display: grid;
-    gap: 1.5rem;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 2rem;
   }
 
   .event-card {
-    padding: 1.5rem;
-    border-radius: 12px;
-    background: var(--color-background);
-    box-shadow: var(--shadow-default);
+    position: relative;
 
-    transition: transform .3s ease;
+    overflow: hidden;
 
-    &:hover {
-      transform: translateY(-4px);
-    }
+    border-top: 4px solid $tisza-green;
 
     h3 {
       margin-top: 0;
+
+      margin-bottom: 1rem;
+
+      a {
+        color: $tisza-green;
+
+        text-decoration: none;
+      }
     }
 
     .event-date {
-      color: var(--red-3);
-      font-size: .9rem;
+      color: #1677a8;
+
+      font-weight: 700;
+
       margin-bottom: 1rem;
     }
+
+    p {
+      line-height: 1.7;
+
+      color: #444;
+    }
+  }
+
+  > a {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 3rem;
+
+    color: $tisza-green;
+
+    font-weight: 600;
   }
 }
 
@@ -217,33 +248,29 @@ $tisza-light: #f4faf7;
     max-width: 600px;
   }
 
-
   h1 {
     font-size: 3.5rem;
     font-weight: 700;
   }
-
 
   p {
     font-size: 1.25rem;
     margin: 1.5rem 0;
   }
 
-
   .hero-buttons {
     display: flex;
     gap: 1rem;
+    justify-content: center;
+    align-items: center;
   }
-
 
   .hero-image img {
     max-width: 320px;
   }
 }
 
-
 @media (max-width: 768px) {
-
   .home-hero {
     flex-direction: column;
     text-align: center;
@@ -252,11 +279,9 @@ $tisza-light: #f4faf7;
       justify-content: center;
     }
   }
-
 }
 
 .home-values {
-
   padding: 5rem 0;
 
   h2 {
@@ -264,51 +289,59 @@ $tisza-light: #f4faf7;
     margin-bottom: 3rem;
   }
 
-
   .values-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
   }
-
 
   .value-card {
+    text-align: center;
 
-    text-align:center;
-    padding:2rem;
+    padding: 2.5rem 2rem;
 
-    background:#fff;
-    border-radius:1rem;
+    background: white;
 
-    box-shadow:
-      0 10px 30px rgba(0,0,0,.08);
+    border-radius: 1.25rem;
 
+    border-top: 4px solid $tisza-green;
 
-    .icon {
-      font-size:3rem;
-      margin-bottom:1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-8px);
+
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
     }
 
+    .icon {
+      font-size: 3.5rem;
+
+      margin-bottom: 1.2rem;
+    }
+
+    h3 {
+      color: $tisza-green;
+
+      margin-bottom: 0.8rem;
+    }
   }
-
 }
 
-
-@media(max-width:992px){
-
-.home-values .values-grid{
- grid-template-columns:repeat(2,1fr);
+@media (max-width: 992px) {
+  .home-values .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-}
-
-
-@media(max-width:576px){
-
-.home-values .values-grid{
- grid-template-columns:1fr;
-}
-
+@media (max-width: 576px) {
+  .home-values .values-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 // =================================
@@ -316,137 +349,134 @@ $tisza-light: #f4faf7;
 // =================================
 
 .content-card {
-
   background: #ffffff;
 
   border-radius: 1.25rem;
 
   padding: 2rem;
 
-  box-shadow:
-    0 10px 30px rgba(0,0,0,.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 
   transition:
-    transform .25s ease,
-    box-shadow .25s ease;
-
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 
   &:hover {
-
     transform: translateY(-6px);
 
-    box-shadow:
-      0 18px 40px rgba(0,0,0,.12);
-
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
   }
-
 
   h3 {
+    margin-top: 0;
 
-    margin-top:0;
-
-    color:#0b6b50;
-
+    color: #0b6b50;
   }
-
 
   a {
+    color: #0b6b50;
 
-    color:#0b6b50;
-
-    font-weight:600;
-
+    font-weight: 600;
   }
-
 }
 
-
 // =================================
-// News cards override
+// News cards
 // =================================
 
 .home-news {
+  padding: 5rem 0;
 
-  .post {
-
-    background:#fff;
-
-    border-radius:1.25rem;
-
-    padding:1.5rem;
-
-    box-shadow:
-      0 10px 30px rgba(0,0,0,.08);
-
-    transition:.25s;
-
-
-    &:hover {
-
-      transform:translateY(-5px);
-
-    }
-
+  h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: $tisza-green;
   }
 
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .news-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2rem;
+    min-width: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    h3 {
+      margin-top: 0;
+
+      a {
+        color: $tisza-green;
+      }
+    }
+
+    p {
+      overflow-wrap: break-word;
+    }
+  }
+
+  .section-more {
+    margin-top: 2rem;
+    text-align: center;
+
+    a {
+      color: $tisza-green;
+      font-weight: 600;
+    }
+  }
 }
 
+@media (max-width: 900px) {
+  .home-news .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 // =================================
 // Event section
 // =================================
 
 .home-events {
-
-  padding:5rem 0;
-
+  padding: 5rem 0;
 
   .event-list {
+    display: grid;
 
-    display:grid;
+    grid-template-columns: repeat(3, 1fr);
 
-    grid-template-columns:
-      repeat(3,1fr);
-
-    gap:2rem;
-
+    gap: 2rem;
   }
-
 }
-
-
 
 // responsive
 
-@media(max-width:992px){
-
-.home-events {
-
- .event-list {
-
-  grid-template-columns:
-    repeat(2,1fr);
-
- }
-
+@media (max-width: 992px) {
+  .home-events {
+    .event-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 }
 
-}
-
-
-@media(max-width:576px){
-
-.home-events {
-
- .event-list {
-
-  grid-template-columns:
-    1fr;
-
- }
-
-}
-
+@media (max-width: 576px) {
+  .home-events {
+    .event-list {
+      grid-template-columns: 1fr;
+    }
+  }
 }
 
 // =================================
@@ -455,12 +485,588 @@ $tisza-light: #f4faf7;
 
 .home-values,
 .home-events {
+  background: linear-gradient(180deg, #ffffff, $tisza-light);
+}
 
-  background:
-    linear-gradient(
-      180deg,
-      #ffffff,
-      $tisza-light
-    );
+// =================================
+// Homepage CTA
+// =================================
 
+.home-cta {
+  margin-top: 5rem;
+  padding: 4rem 2rem;
+
+  background: linear-gradient(135deg, $tisza-green, $tisza-blue);
+
+  border-radius: 1.5rem;
+
+  color: white;
+
+  text-align: center;
+
+  .cta-content {
+    max-width: 700px;
+
+    margin: auto;
+  }
+
+  h2 {
+    color: white;
+
+    font-size: 2.5rem;
+
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .btn {
+    background: white;
+
+    color: $tisza-green;
+
+    border: none;
+
+    padding: 0.8rem 2rem;
+
+    border-radius: 2rem;
+
+    font-weight: 600;
+
+    &:hover {
+      background: #f0f0f0;
+    }
+  }
+}
+
+// =================================
+// Custom footer
+// =================================
+
+#footer {
+  margin-top: 5rem;
+
+  padding: 4rem 2rem 1.5rem;
+
+  background: #073b2c;
+
+  color: white;
+
+  .footer-content {
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 3rem;
+  }
+
+  h3,
+  h4 {
+    color: white;
+  }
+
+  a {
+    display: block;
+
+    color: white;
+
+    margin-bottom: 0.5rem;
+
+    text-decoration: none;
+
+    &:hover {
+      color: #9ee6c8;
+    }
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+
+    margin: 3rem auto 0;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  #footer {
+    .footer-content {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.home-hero {
+  position: relative;
+
+  min-height: 70vh;
+
+  margin-top: 80px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  align-items: center;
+
+  overflow: hidden;
+
+  background-image: url("/images/hero.jpg");
+
+  background-size: cover;
+
+  background-position: center 55%;
+
+  color: white;
+
+  .hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(90deg, rgba(7, 59, 44, 0.65), rgba(7, 59, 44, 0.35));
+  }
+
+  .hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 700px;
+
+    padding: 5rem 1.5rem;
+
+    margin: 0 auto;
+
+    text-align: center;
+  }
+
+  h1 {
+    color: white;
+
+    font-size: clamp(2.5rem, 5vw, 4rem);
+
+    font-weight: 800;
+
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+  }
+
+  p {
+    font-size: 1.3rem;
+
+    margin: 1.5rem 0;
+
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-buttons {
+    display: flex;
+
+    gap: 1rem;
+  }
+
+  .hero-wave {
+    position: absolute;
+
+    bottom: -1px;
+
+    left: 0;
+
+    width: 100%;
+
+    line-height: 0;
+
+    svg {
+      width: 100%;
+
+      height: 100px;
+    }
+
+    path {
+      fill: #fff;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    text-align: center;
+
+    .hero-buttons {
+      justify-content: center;
+
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      padding: 4rem 1.5rem;
+    }
+  }
+}
+
+// =================================
+// Homepage gallery
+// =================================
+
+.home-gallery {
+  padding: 5rem 0;
+
+  text-align: center;
+
+  .gallery-preview {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 1.5rem;
+
+    margin: 3rem 0;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+
+    border-radius: 1rem;
+
+    aspect-ratio: 4/3;
+
+    img {
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: 0.3s;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .home-gallery .gallery-preview {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =================================
+// Contact page
+// =================================
+
+.contact-page {
+  padding: 5rem 1rem;
+
+  .contact-inner {
+    max-width: 800px;
+
+    margin: auto;
+  }
+
+  h1 {
+    color: $tisza-green;
+
+    font-size: 3rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .contact-content {
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+  }
+
+  .btn {
+    margin-top: 2rem;
+  }
+}
+
+// =================================
+// About page
+// =================================
+
+.about-page {
+  padding: 5rem 1rem;
+
+  .about-inner {
+    max-width: 850px;
+
+    margin: auto;
+  }
+
+  h1 {
+    color: $tisza-green;
+
+    font-size: 3rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .about-content {
+    line-height: 1.8;
+
+    font-size: 1.1rem;
+
+    h2 {
+      margin-top: 3rem;
+
+      color: $tisza-green;
+    }
+
+    h3 {
+      margin-top: 2rem;
+    }
+  }
+}
+
+// =================================
+// News listing
+// =================================
+
+.news-page {
+  padding: 5rem 1rem;
+
+  .news-inner {
+    max-width: 1100px;
+
+    margin: auto;
+  }
+
+  h1 {
+    color: $tisza-green;
+
+    margin-bottom: 3rem;
+  }
+
+  .news-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 2rem;
+  }
+
+  .news-card {
+    background: white;
+
+    border-radius: 1rem;
+
+    padding: 2rem;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    transition: 0.25s;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  .news-date {
+    color: #6b7280;
+
+    font-size: 0.9rem;
+
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+
+    a {
+      color: $tisza-green;
+
+      text-decoration: none;
+    }
+  }
+
+  .news-link {
+    color: $tisza-green;
+
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 900px) {
+  .news-page .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =================================
+// Events page
+// =================================
+
+.events-page {
+  padding: 5rem 1rem;
+
+  .events-inner {
+    max-width: 1100px;
+
+    margin: auto;
+  }
+
+  h1 {
+    color: $tisza-green;
+
+    margin-bottom: 1rem;
+  }
+
+  .events-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 2rem;
+
+    margin-top: 3rem;
+  }
+
+  .event-card {
+    padding: 2rem;
+
+    border-radius: 1rem;
+
+    background: white;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    transition: 0.25s;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  .event-date {
+    color: $tisza-green;
+
+    font-weight: 600;
+
+    margin-bottom: 1rem;
+  }
+
+  h2 a {
+    color: $tisza-green;
+
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .events-page .events-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =================================
+// Gallery pages
+// =================================
+
+.gallery-single {
+  padding: 5rem 1rem;
+
+  .gallery-inner {
+    max-width: 1100px;
+
+    margin: auto;
+  }
+
+  h1 {
+    color: $tisza-green;
+
+    margin-bottom: 1rem;
+  }
+
+  .gallery-description {
+    margin-bottom: 3rem;
+
+    color: #666;
+  }
+
+  .gallery-content {
+    img {
+      max-width: 100%;
+    }
+  }
+}
+
+// Hide Reimu header title on homepage
+.home {
+  #header-title {
+    display: none;
+  }
+}
+
+// =================================
+// Hero buttons
+// =================================
+
+.hero-buttons {
+  .btn {
+    display: inline-block;
+
+    padding: 0.8rem 2rem;
+
+    border-radius: 2rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+  }
+
+  .btn-primary {
+    background: $tisza-green;
+
+    color: white;
+
+    border: 2px solid $tisza-green;
+
+    &:hover {
+      background: #09543f;
+
+      transform: translateY(-3px);
+    }
+  }
+
+  .btn-outline-light {
+    background: white;
+
+    color: $tisza-green;
+
+    border: 2px solid white;
+
+    &:hover {
+      background: #f4faf7;
+
+      transform: translateY(-3px);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .home-news {
+    grid-template-columns: 1fr;
+  }
 }
