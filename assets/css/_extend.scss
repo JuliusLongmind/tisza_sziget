@@ -1,3 +1,7 @@
+$tisza-green: #0b6b50;
+$tisza-blue: #1677a8;
+$tisza-light: #f4faf7;
+
 @mixin base-style {
   h1 {
     font-size: 2.25em;
@@ -304,5 +308,159 @@
 .home-values .values-grid{
  grid-template-columns:1fr;
 }
+
+}
+
+// =================================
+// Tisza Sziget card system
+// =================================
+
+.content-card {
+
+  background: #ffffff;
+
+  border-radius: 1.25rem;
+
+  padding: 2rem;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+
+
+  &:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+      0 18px 40px rgba(0,0,0,.12);
+
+  }
+
+
+  h3 {
+
+    margin-top:0;
+
+    color:#0b6b50;
+
+  }
+
+
+  a {
+
+    color:#0b6b50;
+
+    font-weight:600;
+
+  }
+
+}
+
+
+// =================================
+// News cards override
+// =================================
+
+.home-news {
+
+  .post {
+
+    background:#fff;
+
+    border-radius:1.25rem;
+
+    padding:1.5rem;
+
+    box-shadow:
+      0 10px 30px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+
+    &:hover {
+
+      transform:translateY(-5px);
+
+    }
+
+  }
+
+}
+
+
+// =================================
+// Event section
+// =================================
+
+.home-events {
+
+  padding:5rem 0;
+
+
+  .event-list {
+
+    display:grid;
+
+    grid-template-columns:
+      repeat(3,1fr);
+
+    gap:2rem;
+
+  }
+
+}
+
+
+
+// responsive
+
+@media(max-width:992px){
+
+.home-events {
+
+ .event-list {
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+ }
+
+}
+
+}
+
+
+@media(max-width:576px){
+
+.home-events {
+
+ .event-list {
+
+  grid-template-columns:
+    1fr;
+
+ }
+
+}
+
+}
+
+// =================================
+// 5. Szekció háttérhangulat
+// =================================
+
+.home-values,
+.home-events {
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      $tisza-light
+    );
 
 }
