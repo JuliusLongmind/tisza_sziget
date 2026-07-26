@@ -1,92 +1,9 @@
 {{- define "main" -}}
 
-<section class="home-hero">
+{{ partial "home/hero.html" . }}
 
-  <h1>
-    {{ .Site.Params.home.hero.title }}
-  </h1>
+{{ partial "home/news.html" . }}
 
-  <p>
-    {{ .Site.Params.home.hero.subtitle }}
-  </p>
-
-  {{ if .Site.Params.home.hero.button.enable }}
-    <a href="{{ .Site.Params.home.hero.button.url }}">
-      {{ .Site.Params.home.hero.button.text }}
-    </a>
-  {{ end }}
-
-</section>
-
-<section class="home-news">
-  <h2>Hírek</h2>
-
-  {{ $featured := where site.RegularPages "Params.featured" true }}
-
-  {{ if gt (len $featured) 0 }}
-
-    {{ range $index, $page := first 3 $featured }}
-      {{ partial "post.html" (dict
-          "index" $index
-          "ctx" $
-          "page" $page
-      ) }}
-    {{ end }}
-
-  {{ else }}
-
-    {{ range $index, $page := first 3 (where site.RegularPages "Section" "post") }}
-      {{ partial "post.html" (dict
-          "index" $index
-          "ctx" $
-          "page" $page
-      ) }}
-    {{ end }}
-
-  {{ end }}
-
-  <a href="/hirek/">Összes hír →</a>
-</section>
-
-<section class="home-events">
-  <h2>Események</h2>
-
-  <div class="event-list">
-
-    {{ range first 3 (where site.RegularPages "Section" "esemenyek") }}
-
-      {{ if .Params.featured }}
-
-      <article class="event-card">
-
-        <h3>
-          <a href="{{ .RelPermalink }}">
-            {{ .Title }}
-          </a>
-        </h3>
-
-        <div class="event-date">
-          {{ .Date.Format "2006. január 2." }}
-        </div>
-
-        <p>
-          {{ .Summary }}
-        </p>
-
-        <a href="{{ .RelPermalink }}">
-          Részletek →
-        </a>
-
-      </article>
-
-      {{ end }}
-
-    {{ end }}
-
-  </div>
-
-  <a href="/esemenyek/">Összes esemény →</a>
-
-</section>
+{{ partial "home/events.html" . }}
 
 {{- end -}}

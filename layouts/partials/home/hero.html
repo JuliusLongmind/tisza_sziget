@@ -1,0 +1,17 @@
+<section class="home-hero">
+
+  <h1>
+    {{ .Site.Params.home.hero.title }}
+  </h1>
+
+  <p>
+    {{ .Site.Params.home.hero.subtitle }}
+  </p>
+
+  {{ if .Site.Params.home.hero.button.enable }}
+    <a href="{{ .Site.Params.home.hero.button.url }}">
+      {{ .Site.Params.home.hero.button.text }}
+    </a>
+  {{ end }}
+
+</section>

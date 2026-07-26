@@ -1,0 +1,35 @@
+<section class="home-news">
+
+  <h2>Hírek</h2>
+
+  {{ $featured := where site.RegularPages "Params.featured" true }}
+
+  {{ if gt (len $featured) 0 }}
+
+    {{ range $index, $page := first 3 $featured }}
+
+      {{ partial "post.html" (dict
+          "index" $index
+          "ctx" $
+          "page" $page
+      ) }}
+
+    {{ end }}
+
+  {{ else }}
+
+    {{ range $index, $page := first 3 (where site.RegularPages "Section" "post") }}
+
+      {{ partial "post.html" (dict
+          "index" $index
+          "ctx" $
+          "page" $page
+      ) }}
+
+    {{ end }}
+
+  {{ end }}
+
+  <a href="/hirek/">Összes hír →</a>
+
+</section>
