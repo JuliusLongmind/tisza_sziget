@@ -1,17 +1,45 @@
 <section class="home-hero">
 
-  <h1>
-    {{ .Site.Params.home.hero.title }}
-  </h1>
+  <div class="hero-content">
 
-  <p>
-    {{ .Site.Params.home.hero.subtitle }}
-  </p>
+    <h1>
+      {{ .Site.Params.home.hero.title }}
+    </h1>
 
-  {{ if .Site.Params.home.hero.button.enable }}
-    <a href="{{ .Site.Params.home.hero.button.url }}">
-      {{ .Site.Params.home.hero.button.text }}
-    </a>
-  {{ end }}
+    <p>
+      {{ .Site.Params.home.hero.subtitle }}
+    </p>
+
+
+    <div class="hero-buttons">
+
+      {{ if .Site.Params.home.hero.button.enable }}
+
+      <a class="btn btn-primary"
+         href="{{ .Site.Params.home.hero.button.url }}">
+        {{ .Site.Params.home.hero.button.text }}
+      </a>
+
+      {{ end }}
+
+
+      <a class="btn btn-outline-primary"
+         href="/kapcsolat/">
+        Kapcsolat
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <div class="hero-image">
+
+    <img
+      src="/images/logo.png"
+      alt="Tisza Sziget">
+
+  </div>
+
 
 </section>
