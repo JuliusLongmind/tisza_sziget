@@ -1,5 +1,48 @@
 baseURL = "http://localhost:1313/"
-languageCode = "hu-HU"
 title = "TISZA Sziget"
-
 theme = "reimu"
+
+defaultContentLanguage = "hu"
+
+[languages]
+  [languages.hu]
+    label = "Magyar"
+    locale = "hu-HU"
+
+
+[menu]
+[[menu.main]]
+  identifier = "home"
+  name = "Kezdőlap"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  identifier = "rolunk"
+  name = "Rólunk"
+  url = "/rolunk/"
+  weight = 2
+
+[[menu.main]]
+  identifier = "hirek"
+  name = "Hírek"
+  url = "/hirek/"
+  weight = 3
+
+[[menu.main]]
+  identifier = "esemenyek"
+  name = "Események"
+  url = "/esemenyek/"
+  weight = 4
+
+[[menu.main]]
+  identifier = "galeria"
+  name = "Galéria"
+  url = "/galeria/"
+  weight = 5
+
+[[menu.main]]
+  identifier = "kapcsolat"
+  name = "Kapcsolat"
+  url = "/kapcsolat/"
+  weight = 6

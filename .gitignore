@@ -1,0 +1,14 @@
+# Hugo build output
+/public/
+/resources/
+
+# RStudio
+.Rproj.user/
+*.Rproj
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# OS files
+.DS_Store

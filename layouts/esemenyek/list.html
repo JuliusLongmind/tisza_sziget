@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="events-page">
+  <div class="events-inner">
+    <header>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Content }}</p>
+    </header>
+    <div class="events-grid">
+      {{ range where site.RegularPages "Section" "esemenyek" }}
+      <article class="event-card">
+        <div class="event-date">{{ .Params.event_date }}</div>
+        <h2>
+          <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
+        </h2>
+        <p>{{ .Summary }}</p>
+        <a href="{{ .RelPermalink }}"> Részletek → </a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

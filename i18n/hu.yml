@@ -1,0 +1,109 @@
+home: Főoldal
+about: Rólunk
+friend: Partnereink
+archives: Archívum
+
+news: Hírek
+events: Események
+gallery: Galéria
+contact: Kapcsolat
+
+categories: Kategóriák
+category: Kategória
+
+search: Keresés
+
+tags: Címkék
+tag: Címke
+tagcloud: Címkefelhő
+
+tweets: Bejegyzések
+
+prev: Előző
+next: Következő
+
+comment: Hozzászólások
+
+reading: Megtekintések
+
+archive_a: Archívum
+archive_b: "Archívum: {{ . }}"
+
+page: "{{ . }}. oldal"
+
+recent_posts: Legfrissebb hírek
+
+newer: Újabb
+older: Régebbi
+
+share: Megosztás
+
+powered_by: Készült a következővel
+
+rss_feed: RSS csatorna
+
+toc: Tartalomjegyzék
+
+more: Tovább
+
+sidebar:
+  post: Bejegyzések
+  category: Kategóriák
+  tag: Címkék
+
+not_found:
+  title: "404"
+  subtitle: Az oldal nem található
+
+post:
+  count:
+    one: "{{ . }} szó"
+    other: "{{ . }} szó"
+  time:
+    one: "{{ . }} perc"
+    other: "{{ . }} perc"
+
+busuanzi:
+  pv: Oldalmegtekintések
+  uv: Látogatók száma
+
+sticky: Kiemelt
+
+service_worker:
+  title: Új verzió érhető el
+  content: Az oldalon új tartalom található. Szeretnéd frissíteni?
+  confirm: Frissítés
+  cancel: Mégse
+
+sponsor: Támogatók
+
+home_categories:
+  count:
+    one: "{{ . }} bejegyzés"
+    other: "{{ . }} bejegyzés"
+
+article_copyright:
+  author: "Szerző: "
+  permalink: "Hivatkozás: "
+  title: "Cím: "
+  date: "Közzétéve: "
+  updated: "Frissítve: "
+  license: "Licenc: "
+  license_content: "Az oldalon megjelenő tartalmak eltérő jelölés hiányában a(z) {{ . }} licenc feltételei szerint használhatók fel. Átvétel esetén kérjük a forrás megjelölését."
+
+multi_language:
+  not_found: Ehhez a cikkhez nincs magyar nyelvű változat.
+
+rss:
+  author: "Szerző: {{ .name }} ({{ .email }})"
+  date: "Közzétéve: {{ .pubDate }}, utolsó módosítás: {{ .lastmod }}"
+
+algolia:
+  input_placeholder: "Keresés..."
+  hits_empty: "Nincs találat erre: „${query}”"
+  hits_stats: "${hits} találat (${time} ms)"
+
+heat_map_card:
+  no_articles: Nincs bejegyzés
+  words: szó
+  total_articles: "$1 bejegyzés, $2 szó"

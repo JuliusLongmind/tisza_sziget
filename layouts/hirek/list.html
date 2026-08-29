@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="news-page">
+  <div class="news-inner">
+    <header>
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="news-grid">
+      {{ range where site.RegularPages "Section" "post" }}
+      <article class="news-card">
+        <div class="news-card-content">
+          <div class="news-date">{{ .Date.Format "2006. január 2." }}</div>
+          <h2>
+            <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
+          </h2>
+          <p>{{ .Summary }}</p>
+          <a class="news-link" href="{{ .RelPermalink }}"> Tovább olvasom → </a>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

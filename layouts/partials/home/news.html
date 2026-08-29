@@ -1,0 +1,25 @@
+<section class="home-news">
+  <h2>Hírek</h2>
+  <div class="news-grid">
+    {{- $featured := where (where site.RegularPages "Section" "post") "Params.featured" true -}}
+    {{- $posts := $featured -}}
+    {{- if not $posts -}}
+    {{- $posts = first 3 (where site.RegularPages "Section" "post") -}}
+    {{- else -}}
+    {{- $posts = first 3 $posts -}}
+    {{- end -}}
+    {{- range $posts }}
+    <article class="news-card content-card">
+      <h3>
+        <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
+      </h3>
+      <div class="news-date">{{ .Date.Format "2006. január 2." }}</div>
+      <p>{{ .Summary }}</p>
+      <a class="news-link" href="{{ .RelPermalink }}"> Tovább → </a>
+    </article>
+    {{- end }}
+  </div>
+  <p class="section-more">
+    <a href="/hirek/"> Összes hír → </a>
+  </p>
+</section>

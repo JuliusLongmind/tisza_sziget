@@ -1,0 +1,36 @@
+<section class="home-events">
+  <h2>Események</h2>
+  <div class="event-list">
+    {{ $events := where (where site.RegularPages "Section" "esemenyek") "Params.featured" true }} {{
+    range first 3 $events }}
+    <article class="content-card event-card">
+      <h3>
+        <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
+      </h3>
+      <div class="event-meta">
+        {{ with .Params.event_date }}
+        <div>
+          <span class="icon-calendar"></span>
+          {{ . }}
+        </div>
+        {{ end }}
+        {{ with .Params.event_time }}
+        <div>
+          <span class="icon-clock"></span>
+          {{ . }}
+        </div>
+        {{ end }}
+        {{ with .Params.location }}
+        <div class="event-location">
+          <span class="event-pin">📍</span>
+          {{ . }}
+        </div>
+        {{ end }}
+      </div>
+      <p>{{ .Summary }}</p>
+      <a href="{{ .RelPermalink }}"> Részletek → </a>
+    </article>
+    {{ end }}
+  </div>
+  <a href="/esemenyek/">Összes esemény →</a>
+</section>
