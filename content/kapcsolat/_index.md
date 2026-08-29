@@ -11,7 +11,7 @@ description: "Lépj kapcsolatba a TISZA Sziget közösségével."
 
 **Email**
 
-info@tiszasziget.hu
+info@5350.hu
 
 ## Közösségi kapcsolatok
 

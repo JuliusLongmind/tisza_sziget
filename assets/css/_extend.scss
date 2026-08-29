@@ -1142,12 +1142,6 @@ $tisza-light: #f4faf7;
   }
 }
 
-@media (max-width: 900px) {
-  .home-news {
-    grid-template-columns: 1fr;
-  }
-}
-
 .sidebar-top-taichi {
   background-size: 45% !important;
   background-position: center !important;
@@ -1164,4 +1158,24 @@ $tisza-light: #f4faf7;
 @keyframes slow-spin {
   from { transform: rotate(-90deg); }
   to { transform: rotate(270deg); }
+}
+
+.sidebar-menu-icon:before {
+  content: none !important;
+}
+
+#article-nav .article-nav-link-wrap {
+  a,
+  img {
+    filter: brightness(35%) contrast(1.1);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(7, 59, 44, 0.55), rgba(22, 119, 168, 0.35));
+    z-index: -1;
+    pointer-events: none;
+  }
 }
