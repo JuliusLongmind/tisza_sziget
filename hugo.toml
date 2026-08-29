@@ -9,6 +9,17 @@ defaultContentLanguage = "hu"
     label = "Magyar"
     locale = "hu-HU"
 
+# Article navigation banner (bottom of posts)
+# Controls the cover image and tint of the prev/next article navigation.
+[params.articleNav]
+  # Cover image for the article nav thumbnails
+  cover = "/images/post-cover.jpg"
+  # Tint overlay style: "tisa" (green/blue gradient) | "dark" (plain dark) | "none"
+  tint = "tisa"
+  # Overlay colors used when tint = "tisa"
+  tintFrom = "rgba(7, 59, 44, 0.55)"
+  tintTo = "rgba(22, 119, 168, 0.35)"
+
 
 [menu]
 [[menu.main]]

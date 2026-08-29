@@ -1,0 +1,57 @@
+{{- $cover := .Site.Params.articleNav.cover | default "/images/post-cover.jpg" -}}
+{{- $tint := .Site.Params.articleNav.tint | default "tisa" -}}
+{{- $from := .Site.Params.articleNav.tintFrom | default "rgba(7, 59, 44, 0.55)" -}}
+{{- $to := .Site.Params.articleNav.tintTo | default "rgba(22, 119, 168, 0.35)" -}}
+{{- $style := "" -}}
+{{- if eq $tint "tisa" -}}
+{{- $style = printf "--article-nav-tint-from: %s; --article-nav-tint-to: %s;" $from $to -}}
+{{- end -}}
+{{- if or .PrevInSection .NextInSection -}}
+  <nav
+    id="article-nav"
+    aria-label="Article navigation"
+    data-aos="{{ .Site.Params.animation.options.article.nav }}"
+    data-tint="{{ $tint }}"
+    style="{{ $style | safeCSS }}"
+  >
+    {{- if .PrevInSection -}}
+      <div class="article-nav-link-wrap left">
+        {{- $img := .PrevInSection.Params.cover }}
+        {{- if not $img -}}{{- $img = $cover -}}{{- end -}}
+        <img
+          data-src="{{ $img | relURL }}"
+          data-sizes="auto"
+          alt="{{ .PrevInSection.Title }}"
+          class="lazyload"
+        />
+        <a
+          href="{{ .PrevInSection.Permalink | relURL }}"
+          aria-label="{{ i18n "newer" }}: {{ .PrevInSection.Title }}"
+          title="{{ i18n "newer" }}: {{ .PrevInSection.Title }}"
+        ></a>
+        <div class="article-nav-caption">{{ i18n "newer" }}</div>
+        <h3 class="article-nav-title">{{ .PrevInSection.Title }}</h3>
+      </div>
+    {{- end -}}
+
+    {{- if .NextInSection -}}
+      <div class="article-nav-link-wrap right">
+        {{- $img := .NextInSection.Params.cover }}
+        {{- if not $img -}}{{- $img = $cover -}}{{- end -}}
+        <img
+          data-src="{{ $img | relURL }}"
+          data-sizes="auto"
+          alt="{{ .NextInSection.Title }}"
+          class="lazyload"
+        />
+        <a
+          href="{{ .NextInSection.Permalink | relURL }}"
+          aria-label="{{ i18n "older" }}: {{ .NextInSection.Title }}"
+          title="{{ i18n "older" }}: {{ .NextInSection.Title }}"
+        ></a>
+        <div class="article-nav-caption">{{ i18n "older" }}</div>
+        <h3 class="article-nav-title">{{ .NextInSection.Title }}</h3>
+      </div>
+    {{- end -}}
+  </nav>
+{{- end -}}
