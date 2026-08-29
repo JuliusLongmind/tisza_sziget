@@ -1174,8 +1174,32 @@ $tisza-light: #f4faf7;
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(7, 59, 44, 0.55), rgba(22, 119, 168, 0.35));
+    background: linear-gradient(135deg, var(--article-nav-tint-from, rgba(7, 59, 44, 0.55)), var(--article-nav-tint-to, rgba(22, 119, 168, 0.35)));
     z-index: -1;
     pointer-events: none;
   }
+}
+
+#article-nav[data-tint="none"] .article-nav-link-wrap::after {
+  content: none;
+}
+
+#article-nav[data-tint="dark"] .article-nav-link-wrap {
+  a,
+  img {
+    filter: brightness(30%) contrast(1.05);
+  }
+
+  &::after {
+    background: rgba(0, 0, 0, 0.35);
+  }
+}
+
+#loader .loading-taichi.rotate {
+  animation: spin-start-90 2s linear infinite;
+}
+
+@keyframes spin-start-90 {
+  from { transform: rotate(90deg); }
+  to { transform: rotate(450deg); }
 }
