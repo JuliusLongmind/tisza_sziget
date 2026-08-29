@@ -191,34 +191,72 @@ $tisza-light: #f4faf7;
 
   .event-card {
     position: relative;
-
     overflow: hidden;
 
+    background: white;
+    border-radius: 1.25rem;
     border-top: 4px solid $tisza-green;
+
+    padding: 2rem;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+    }
 
     h3 {
       margin-top: 0;
-
       margin-bottom: 1rem;
 
       a {
         color: $tisza-green;
-
         text-decoration: none;
       }
     }
 
-    .event-date {
-      color: #1677a8;
-
-      font-weight: 700;
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
 
       margin-bottom: 1rem;
+
+      color: #1677a8;
+      font-weight: 600;
+
+      div {
+        display: flex;
+        align-items: center;
+      }
+
+      span {
+        width: 1.5rem;
+        margin-right: 0.5rem;
+        color: $tisza-green;
+        flex-shrink: 0;
+      }
+
+      .event-pin {
+        font-size: 1rem;
+        display: inline-flex;
+        width: 1.5rem;
+        margin-right: 0.5rem;
+
+        align-items: center;
+        justify-content: center;
+
+        color: inherit;
+      }
     }
 
     p {
       line-height: 1.7;
-
       color: #444;
     }
   }
@@ -282,7 +320,7 @@ $tisza-light: #f4faf7;
 }
 
 .home-values {
-  padding: 5rem 0;
+  padding: 0.5rem 0 5rem;
 
   h2 {
     text-align: center;
@@ -300,7 +338,7 @@ $tisza-light: #f4faf7;
 
     padding: 2.5rem 2rem;
 
-    background: white;
+    background: linear-gradient(135deg, rgba(11, 107, 80, 0.06), rgba(22, 119, 168, 0.04));
 
     border-radius: 1.25rem;
 
@@ -311,6 +349,22 @@ $tisza-light: #f4faf7;
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
+
+    &:nth-child(1) {
+      background: linear-gradient(135deg, rgba(11, 107, 80, 0.10), rgba(11, 107, 80, 0.02));
+    }
+
+    &:nth-child(2) {
+      background: linear-gradient(135deg, rgba(22, 119, 168, 0.10), rgba(22, 119, 168, 0.02));
+    }
+
+    &:nth-child(3) {
+      background: linear-gradient(135deg, rgba(11, 107, 80, 0.08), rgba(22, 119, 168, 0.06));
+    }
+
+    &:nth-child(4) {
+      background: linear-gradient(135deg, rgba(22, 119, 168, 0.08), rgba(11, 107, 80, 0.06));
+    }
 
     &:hover {
       transform: translateY(-8px);
@@ -557,9 +611,9 @@ $tisza-light: #f4faf7;
 
   padding: 4rem 2rem 1.5rem;
 
-  background: #073b2c;
+  background: #073b2c !important;
 
-  color: white;
+  color: white !important;
 
   .footer-content {
     max-width: 1200px;
@@ -571,24 +625,34 @@ $tisza-light: #f4faf7;
     grid-template-columns: 2fr 1fr 1fr;
 
     gap: 3rem;
+
+    .footer-brand {
+      padding-left: 1rem;
+    }
   }
 
   h3,
   h4 {
-    color: white;
+    color: white !important;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: white !important;
   }
 
   a {
     display: block;
 
-    color: white;
+    color: white !important;
 
     margin-bottom: 0.5rem;
 
     text-decoration: none;
 
     &:hover {
-      color: #9ee6c8;
+      color: #9ee6c8 !important;
     }
   }
 
@@ -616,7 +680,7 @@ $tisza-light: #f4faf7;
 .home-hero {
   position: relative;
 
-  min-height: 70vh;
+  min-height: 30vh;
 
   margin-top: 80px;
 
@@ -625,10 +689,6 @@ $tisza-light: #f4faf7;
   align-items: center;
 
   justify-content: center;
-
-  overflow: hidden;
-
-  align-items: center;
 
   overflow: hidden;
 
@@ -655,7 +715,7 @@ $tisza-light: #f4faf7;
 
     max-width: 700px;
 
-    padding: 5rem 1.5rem;
+    padding: 2rem 1.5rem 0;
 
     margin: 0 auto;
 
@@ -1022,6 +1082,18 @@ $tisza-light: #f4faf7;
   }
 }
 
+#header img {
+  object-position: center center;
+}
+
+#header {
+  padding-top: 4rem;
+}
+
+#header-title {
+  top: 10% !important;
+}
+
 // =================================
 // Hero buttons
 // =================================
@@ -1074,4 +1146,22 @@ $tisza-light: #f4faf7;
   .home-news {
     grid-template-columns: 1fr;
   }
+}
+
+.sidebar-top-taichi {
+  background-size: 45% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask-size: 45% !important;
+  -webkit-mask-position: center !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-size: 45% !important;
+  mask-position: center !important;
+  mask-repeat: no-repeat !important;
+  animation: slow-spin 8s linear infinite;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
 }

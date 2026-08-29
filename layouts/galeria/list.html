@@ -2,9 +2,10 @@
 <section class="gallery-index">
   <h1>{{ .Title }}</h1>
   {{ range .Pages }}
+  {{- $pageTitle := .Title -}}
   <article class="gallery-card">
     {{ with .Params.cover }}
-    <img src="{{ . | relURL }}" alt="{{ $.Title }}" />
+    <img src="{{ . | relURL }}" alt="{{ $pageTitle }}" loading="lazy" />
     {{ end }}
     <h2>
       <a href="{{ .RelPermalink }}"> {{ .Title }} </a>

@@ -59,19 +59,19 @@ subtitle:
     smartBackspace: false # 智能退格，只删除不同的部分
   text: "Helyi közösség, közös gondolkodás, közös jövő" # 当 typing.enable = false 时使用
 
-banner: "images/banner.webp"
+banner: "images/banner.jpg"
 # You can also write it in the form of the following url
 # banner: "https://example.com"
 
 # If you want to use the srcset attribute, please enable it
 banner_srcset:
-  enable: false
+  enable: true
   srcset:
-    - src: "images/banner-600w.webp"
+    - src: "images/banner_600w.jpg"
       media: "(max-width: 479px)"
-    - src: "images/banner-800w.webp"
+    - src: "images/banner_800w.jpg"
       media: "(max-width: 799px)"
-    - src: "images/banner.webp"
+    - src: "images/banner.jpg"
       media: "(min-width: 800px)"
 
 avatar: "avatar.webp"
@@ -223,11 +223,7 @@ triangle_badge:
 anchor_icon: # default use '#' icon, you can use a hexadecimal representation of fontawesome or icon_font, like 'f0c1', you can also use false to hide anchor icon
 
 reimu_cursor:
-  enable: true
-  cursor:
-    default: ../images/cursor/reimu-cursor-default.png # this path is relative to the css/main.css, so it needs to go up one level to reach the images folder
-    pointer: ../images/cursor/reimu-cursor-pointer.png
-    text: ../images/cursor/reimu-cursor-text.png
+  enable: false
 
 icon_font: 4552607_ex15nbittbh
 
@@ -548,7 +544,7 @@ firework:
       - shape: circle
         move: ["emit"]
         easing: easeOutExpo
-        colors: ["var(--red-1)", "var(--red-2)", "var(--red-3)", "var(--red-4)"]
+        colors: ["#0b6b50", "#1677a8", "#0d8a66", "#1a8fc4"]
         number: 20
         duration: [1200, 1800]
         shapeOptions:
@@ -557,7 +553,7 @@ firework:
       - shape: circle
         move: ["diffuse"]
         easing: easeOutExpo
-        colors: ["var(--red-0)"]
+        colors: ["#0b6b50"]
         number: 1
         duration: [1200, 1800]
         shapeOptions:
@@ -586,9 +582,9 @@ top:
   enable: true
   position: right # left or right
   icon:
-    url: "../images/taichi.png" # this path is relative to the css/main.css, so it needs to go up one level to reach the images folder
-    rotate: true
-    mask: true # whether to use the images as a mask
+    url: "../images/tisza-sziget-icon.png" # this path is relative to the css/main.css, so it needs to go up one level to reach the images folder
+    rotate: false
+    mask: false # whether to use the images as a mask
 
 # whether to display the notification when the article is outdated
 outdate:

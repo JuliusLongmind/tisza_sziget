@@ -3,7 +3,7 @@
   <div class="contact-inner">
     <h1>{{ .Title }}</h1>
     <div class="contact-content">{{ .Content }}</div>
-    <a class="btn btn-primary" href="mailto:info@tiszasziget.hu?subject=TISZA%20Sziget%20kapcsolat">
+    <a class="btn btn-primary" href="mailto:{{ .Site.Params.email }}?subject=TISZA%20Sziget%20kapcsolat">
       Írj nekünk
     </a>
   </div>

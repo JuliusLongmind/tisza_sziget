@@ -7,7 +7,26 @@
       <h3>
         <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
       </h3>
-      <div class="event-date">{{ .Date.Format "2006. január 2." }}</div>
+      <div class="event-meta">
+        {{ with .Params.event_date }}
+        <div>
+          <span class="icon-calendar"></span>
+          {{ . }}
+        </div>
+        {{ end }}
+        {{ with .Params.event_time }}
+        <div>
+          <span class="icon-clock"></span>
+          {{ . }}
+        </div>
+        {{ end }}
+        {{ with .Params.location }}
+        <div class="event-location">
+          <span class="event-pin">📍</span>
+          {{ . }}
+        </div>
+        {{ end }}
+      </div>
       <p>{{ .Summary }}</p>
       <a href="{{ .RelPermalink }}"> Részletek → </a>
     </article>

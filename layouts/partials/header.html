@@ -1,23 +1,10 @@
-{{- $params := .Site.Params -}}
 <div id="header-nav">
   <nav id="main-nav" aria-label="Primary navigation">
     {{- range .Site.Params.menu -}}
     <a class="main-nav-link-wrap" href="{{ .url | relLangURL }}">
       {{- if ne .icon false -}}
-      <div class='main-nav-icon icon {{ if or (and (eq .icon "e62b") ($params.icon_font)) (and (eq .icon "f6ad") (not $params.icon_font)) (not .icon) }}rotate{{ end }}'>
-        {{- if .icon -}}
-        {{- if and (strings.Contains .icon ".") (strings.Contains .icon "/") -}}
-        <img src="{{ .icon | relURL }}" alt="{{ .name }} icon" class="" style="height: 1em;">
-        {{- else -}}
-        &#x{{- .icon -}};
-        {{- end -}}
-        {{- else -}}
-        {{- if $params.icon_font -}}
-        &#xe62b;
-        {{- else -}}
-        &#xf6ad;
-        {{- end -}}
-        {{- end -}}
+      <div class='main-nav-icon icon rotate'>
+        <img src="/images/tisza-sziget-icon.png" alt="{{ .name }} icon" style="height: 1em;">
       </div>
       {{- end -}}
       <span class="main-nav-link">{{ i18n .name }}</span>
@@ -187,9 +174,7 @@
     </a>
     {{- else -}}
     {{- $title := "" -}}
-    {{- if .IsHome -}}
-    {{- $title = .Site.Title -}}
-    {{- else if eq .Type "archives" -}}
+    {{- if eq .Type "archives" -}}
     {{- $title = i18n "archive_a" -}}
     {{- else if eq .Type "tags" -}}
     {{- $title = i18n "tag" -}}
@@ -212,16 +197,7 @@
     </h2>
     {{- else -}}
     {{- $subtitle := "" -}}
-    {{- $useTyping := false -}}
-    {{- if .IsHome -}}
-    {{- if and (reflect.IsMap .Site.Params.subtitle) .Site.Params.subtitle.typing.enable -}}
-    {{- $useTyping = true -}}
-    {{- else if and (reflect.IsMap .Site.Params.subtitle) .Site.Params.subtitle.text -}}
-    {{- $subtitle = .Site.Params.subtitle.text -}}
-    {{- else if .Site.Params.subtitle -}}
-    {{- $subtitle = .Site.Params.subtitle -}}
-    {{- end -}}
-    {{- else if and (eq .Type "categories") (not (eq .Title "Categories")) -}}
+    {{- if and (eq .Type "categories") (not (eq .Title "Categories")) -}}
     {{- $subtitle = .Title -}}
     {{- else if and (eq .Type "tags") (not (eq .Title "Tags")) -}}
     {{- $subtitle = .Title -}}
@@ -231,9 +207,7 @@
     {{- end -}}
     {{- end -}}
     <h2 id="subtitle-wrap" data-aos="{{ .Site.Params.animation.options.header.subTitle }}">
-      {{- if $useTyping -}}
-      <span id="subtitle"><span></span></span>
-      {{- else if $subtitle -}}
+      {{- if $subtitle -}}
       <span id="subtitle">{{ $subtitle }}</span>
       {{- end -}}
     </h2>
